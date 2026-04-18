@@ -17,12 +17,14 @@ html {
 }
 
 body {
-    padding-top: 4.375rem; /* rem - alçada del menú */
+    padding-top: 4.375rem; /* Alçada del menú fix */
     font-family: Arial, sans-serif;
     overflow-x: hidden; /* Evita scroll horitzontal */
 }
 
-/*Menú Flex superior fix */
+/* ===========================
+   MENÚ FIX SUPERIOR (Flex)
+   =========================== */
 .menu {
     position: fixed;
     top: 0;
@@ -48,7 +50,9 @@ body {
     border-bottom: 2px solid var(--blanc);
 }
 
-/*Botó de reserva fix */
+/* ===========================
+   BOTÓ FLOTANT DE RESERVA
+   =========================== */
 .boton-reserva {
     position: fixed;
     bottom: 1.5rem;
@@ -62,10 +66,12 @@ body {
     z-index: 9999;
 }
 
-/* Capçalera */
+/* ===========================
+   CAPÇALERA PRINCIPAL
+   =========================== */
 .capcalera {
     position: relative;
-    line-height: 0; /* Elimina espais sota imatge */
+    line-height: 0; /* Elimina espai sota la imatge */
 }
 
 .capcalera img {
@@ -86,14 +92,18 @@ body {
     font-weight: bold;
 }
 
-/* Títols alineats a l'esquerra*/
+/* ===========================
+   TÍTOLS DE SECCIÓ
+   =========================== */
 .titol-seccio {
     text-align: left;
     margin: 1.5rem 0 1.5rem 10%;
     font-size: 2.2rem;
 }
 
-/* Sobre Nosaltres */
+/* ===========================
+   SECCIÓ SOBRE NOSALTRES
+   =========================== */
 .sobre-nosaltres {
     padding: 1rem 10% 3rem 10%;
 }
@@ -112,32 +122,67 @@ body {
     border-radius: 1.5rem; /* Contorns arrodonits */
 }
 
-/* Unic Grid per a la Carta (grid-template-areas) */
+/* ===========================
+   CARTA (Grid amb àrees)
+   =========================== */
 .grid-carta {
     display: grid;
     max-width: 1100px;
     margin: 0 auto 4rem auto;
     border: 1px solid var(--gris-vores);
     grid-template-columns: 10rem 1fr;
-    grid-template-areas: 
+    grid-template-areas:
         "titol titol"
         "m1 c1"
         "m2 c2";
 }
 
-.area-titol { grid-area: titol; text-align: center; padding: 1rem; border-bottom: 1px solid var(--gris-vores); background: #f9f9f9; }
-.area-menu1 { grid-area: m1; border-right: 1px solid var(--gris-vores); border-bottom: 1px solid var(--gris-vores); display: flex; align-items: center; justify-content: center; font-weight: bold; }
-.area-cont1 { grid-area: c1; border-bottom: 1px solid var(--gris-vores); padding: 1.5rem; }
-.area-menu2 { grid-area: m2; border-right: 1px solid var(--gris-vores); display: flex; align-items: center; justify-content: center; font-weight: bold; }
-.area-cont2 { grid-area: c2; padding: 1.5rem; }
+.area-titol {
+    grid-area: titol;
+    text-align: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--gris-vores);
+    background: #f9f9f9;
+}
 
+.area-menu1 {
+    grid-area: m1;
+    border-right: 1px solid var(--gris-vores);
+    border-bottom: 1px solid var(--gris-vores);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.area-cont1 {
+    grid-area: c1;
+    border-bottom: 1px solid var(--gris-vores);
+    padding: 1.5rem;
+}
+
+.area-menu2 {
+    grid-area: m2;
+    border-right: 1px solid var(--gris-vores);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.area-cont2 {
+    grid-area: c2;
+    padding: 1.5rem;
+}
+
+/* Imatges internes de la carta amb overlay */
 .imatges-grid-intern {
     display: flex;
     gap: 1.5rem;
     margin-top: 1rem;
 }
 
-/* Overlay de W3Schools (Opacity 0 i Hover) */
+/* Overlay (efecte hover amb opacitat) */
 .container {
     position: relative;
     width: 100%;
@@ -166,7 +211,9 @@ body {
     opacity: 1;
 }
 
-/* Galeria Flex i nth-child */
+/* ===========================
+   GALERIA (Flex + nth-child)
+   =========================== */
 .galeria-flex-container {
     display: flex;
     flex-wrap: wrap;
@@ -186,10 +233,10 @@ body {
     display: block;
 }
 
-/* Selecció imatges 1, 4, 5 i 8 (Més fosques) */
-.galeria-item:nth-child(1) img, 
+/* Imatges 1, 4, 5 i 8 més fosques */
+.galeria-item:nth-child(1) img,
 .galeria-item:nth-child(4) img,
-.galeria-item:nth-child(5) img, 
+.galeria-item:nth-child(5) img,
 .galeria-item:nth-child(8) img {
     filter: brightness(50%);
 }
@@ -199,10 +246,12 @@ body {
 }
 
 .galeria-item:hover img {
-    filter: brightness(30%) !important;
+    filter: brightness(30%);
 }
 
-/*Formulari amb Grid */
+/* ===========================
+   FORMULARI DE RESERVA (Grid)
+   =========================== */
 .form-reserva {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -212,8 +261,25 @@ body {
     padding: 0 10% 5rem 10%;
 }
 
-.input-group { display: flex; flex-direction: column; gap: 0.3rem; }
-.full-width { grid-column: span 2; }
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/* Camp de text i textarea */
+.input-group input,
+.input-group textarea {
+    border: 1px solid var(--gris-vores);
+    padding: 0.5rem;
+    font-family: inherit;
+    font-size: 1rem;
+    width: 100%;
+}
+
+.full-width {
+    grid-column: span 2;
+}
 
 .btn-enviar {
     padding: 1rem 3rem;
@@ -229,7 +295,9 @@ body {
     justify-content: flex-end;
 }
 
-/* Footer */
+/* ===========================
+   FOOTER
+   =========================== */
 .footer-pagina {
     display: flex;
     justify-content: space-between;
@@ -242,17 +310,15 @@ body {
     border: 3px solid var(--negre);
     padding: 1rem;
     font-weight: bold;
-
-    /* Nou: imatge del logo */
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .logo-box img {
-    max-width: 120px; 
-    height: auto;     
-    display: block;  
+    max-width: 120px;
+    height: auto;
+    display: block;
 }
 
 .contacte-item {
@@ -264,4 +330,198 @@ body {
 
 .material-icons {
     vertical-align: middle;
+}
+
+
+/* =====================================================
+   MEDIA QUERY: màx. 768px (tauleta i mòbil)
+ 
+   ===================================================== */
+@media (max-width: 768px) {
+
+    /* Menú a 768px: fons blanc, links amb border individual, centrats */
+    .menu {
+        justify-content: center;
+        gap: 0;
+        padding-right: 0;
+        background-color: var(--blanc);
+        height: auto;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    /* Cada link passa a ser un botó amb border i text negre */
+    .menu a {
+        color: var(--negre);
+        border: 1px solid var(--negre);
+        padding: 0.4rem 1.2rem;
+        font-size: 1rem;
+    }
+
+    /* Reset hover per a tablet */
+    .menu a:hover {
+        border-bottom: 1px solid var(--negre);
+        background-color: var(--gris-vores);
+    }
+
+    
+    body {
+        padding-top: 3.5rem;
+    }
+
+    /* El text de capçalera s'ajusta per no desbordar */
+    .text-capcalera {
+        left: 1.5rem;
+        right: 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    /* Galeria: 2 elements per fila a tablet */
+    .galeria-item {
+        width: calc(50% - 1.5rem);
+    }
+
+    /* Sobre nosaltres a 768px:
+       - 1a fila: imatge gran ample complet, text a sota (columna)
+       - 2a fila: imatge petita esquerra + text a la dreta (fila) */
+    .fila-nosaltres:nth-of-type(1) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* La imatge de la primera fila ocupa tot l'ample */
+    .fila-nosaltres:nth-of-type(1) .img-restaurant {
+        width: 100%;
+        height: auto;
+        border-radius: 0.75rem;
+    }
+
+    /* La segona fila: imatge a l'esquerra + text a la dreta */
+    .fila-nosaltres:nth-of-type(2) {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .fila-nosaltres:nth-of-type(2) .img-restaurant {
+        width: 12rem;
+        height: 12rem;
+        flex-shrink: 0;
+    }
+
+    /* Carta a 768px: manté 2 columnes igual que desktop (Menú X a l'esquerra) */
+    /* Les imatges de la carta surten en fila (costat a costat) */
+    .imatges-grid-intern {
+        flex-direction: row;
+    }
+
+    /* Treiem el max-width per que les imatges s'adaptin a l'espai disponible */
+    .container {
+        max-width: 100%;
+    }
+
+    /* Formulari a 768px: manté 2 columnes igual que desktop */
+}
+
+
+/* =====================================================
+   MEDIA QUERY: màx. 576px (mòbil petit)
+   ===================================================== */
+@media (max-width: 576px) {
+
+    /* Menú en columna vertical centrada, alçada fixa per calcular padding-top */
+    .menu {
+        flex-direction: column;
+        height: 9rem;
+        padding: 0.5rem 0;
+        gap: 0.3rem;
+        justify-content: center;
+    }
+
+    /* Padding-top ajustat a l'alçada real del menú en columna */
+    body {
+        padding-top: 9rem;
+    }
+
+    /* A 576px el text de la capçalera s'amaga*/
+    .text-capcalera {
+        display: none;
+    }
+
+    /* Títols de secció més petits */
+    .titol-seccio {
+        font-size: 1.6rem;
+        margin-left: 5%;
+    }
+
+    /* Sobre nosaltres a 576px: totes dues files en columna,*/
+    .fila-nosaltres,
+    .fila-nosaltres:nth-of-type(1),
+    .fila-nosaltres:nth-of-type(2) {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    /* Totes les imatges ocupen l'amplada completa */
+    .img-restaurant,
+    .fila-nosaltres:nth-of-type(1) .img-restaurant,
+    .fila-nosaltres:nth-of-type(2) .img-restaurant {
+        width: 100%;
+        height: auto;
+        border-radius: 0.75rem;
+    }
+
+    /* Galeria: 1 element per fila en mòbil petit */
+    .galeria-item {
+        width: 100%;
+    }
+
+    /* Carta a 576px*/
+    .grid-carta {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "titol"
+            "m1"
+            "c1"
+            "m2"
+            "c2";
+    }
+
+    /* Els labels de menú */
+    .area-menu1,
+    .area-menu2 {
+        border-right: none;
+        border-bottom: 1px solid var(--gris-vores);
+        padding: 0.75rem;
+    }
+
+    /* Imatges internes de la carta en columna */
+    .imatges-grid-intern {
+        flex-direction: column;
+    }
+
+    /* Footer en columna */
+    .footer-pagina {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2rem 5%;
+        text-align: center;
+    }
+
+    /* Contacte centrat */
+    .contacte-item {
+        justify-content: center;
+    }
+
+    /* Sobre nosaltres  */
+    .sobre-nosaltres {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    /* Formulari */
+    .form-reserva {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
 }
