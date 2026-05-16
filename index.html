@@ -19,8 +19,9 @@
 <body>
  
     <!-- Menú de navegació fix a la part superior -->
+    <!-- EX5: El menú té classe 'menu' i s'encollit amb JS en fer scroll -->
     <header>
-        <nav class="menu">
+        <nav class="menu" id="navbar">
             <a href="#nosaltres">Nosaltres</a>
             <a href="#carta">Carta</a>
             <a href="#galeria">Galeria</a>
@@ -35,6 +36,7 @@
         <!-- Capçalera amb imatge principal i text -->
         <section class="capcalera">
             <img src="img/1.jpg" alt="Imatge de portada del restaurant">
+            <!-- EX2: Animació d'aparició del text de capçalera (CSS keyframes) -->
             <div class="text-capcalera">
                 <h1><span class="text-bold">RESTAURANT ELS COBERTS</span></h1>
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sit amet semper nisi. Vivamus luctus, mi sed elementum tincidunt, justo urna vehicula arcu, sit amet feugiat urna lorem nec sem.</p>
@@ -73,6 +75,7 @@
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed vitae semper magna. Quisque efficitur ex nec arcu laoreet, non cursus est fermentum.</p>
  
                     <!-- Imatges amb overlay -->
+                    <!-- EX1: overflow:hidden als containers per evitar que les imatges en hover surtin de l'àrea -->
                     <div class="imatges-grid-intern">
                         <div class="container">
                             <img src="img/4.jpg" alt="Ostres" class="image">
@@ -109,6 +112,7 @@
         <section id="galeria">
             <h2 class="titol-seccio">Galeria d'imatges</h2>
  
+            <!-- EX1: Cada galeria-item té overflow:hidden i la imatge té transició scale+rotate+grayscale -->
             <div class="galeria-flex-container">
                 <div class="galeria-item"><img src="img/10.jpg" alt="Plat destacat 1"></div>
                 <div class="galeria-item"><img src="img/10.jpg" alt="Plat destacat 2"></div>
@@ -118,6 +122,35 @@
                 <div class="galeria-item"><img src="img/10.jpg" alt="Plat destacat 6"></div>
                 <div class="galeria-item"><img src="img/10.jpg" alt="Plat destacat 7"></div>
                 <div class="galeria-item"><img src="img/10.jpg" alt="Plat destacat 8"></div>
+            </div>
+        </section>
+
+        <!-- EX3 i EX4: Secció de vídeo del restaurant, situada després de la galeria -->
+        <section id="videos">
+            <h2 class="titol-seccio">Vídeos del restaurant</h2>
+
+            <!-- Contenidor del vídeo amb controls personalitzats (EX4) -->
+            <div class="video-wrapper">
+
+                <!-- EX3: Vídeo centrat, responsive, parat i silenciat per defecte -->
+                <!-- EX4: S'amaga el control natiu (sense atribut 'controls') -->
+                <video id="restaurant-video" muted preload="metadata">
+                    <source src="video/restaurant.mp4" type="video/mp4">
+                    El teu navegador no suporta l'element de vídeo.
+                </video>
+
+                <!-- EX4: Capa de controls personalitzats sobre el vídeo amb fons fosc i transparent -->
+                <div class="video-controls">
+                    <!-- Icona play: posa el vídeo en marxa -->
+                    <span class="material-icons video-btn" id="btn-play" title="Play">play_circle</span>
+                    <!-- Icona pause: pausa el vídeo -->
+                    <span class="material-icons video-btn" id="btn-pause" title="Pause">pause_circle</span>
+                    <!-- Icona volum: activa el so -->
+                    <span class="material-icons video-btn" id="btn-volume" title="Activar so">volume_up</span>
+                    <!-- Icona silenci: silencia el vídeo -->
+                    <span class="material-icons video-btn" id="btn-mute" title="Silenciar">volume_off</span>
+                </div>
+
             </div>
         </section>
  
@@ -189,6 +222,69 @@
         </div>
  
     </footer>
+
+    <!-- EX4 i EX5: JavaScript per als controls del vídeo i comportaments amb scroll -->
+    <script>
+        /* =====================================================
+           EX4: Controls personalitzats del vídeo
+           ===================================================== */
+        const video   = document.getElementById('restaurant-video');
+        // Assegura que el vídeo comença parat i silenciat en carregar la pàgina
+        video.pause();
+        video.muted = true;
+
+        const btnPlay  = document.getElementById('btn-play');
+        const btnPause = document.getElementById('btn-pause');
+        const btnVol   = document.getElementById('btn-volume');
+        const btnMute  = document.getElementById('btn-mute');
+
+        // Play: posa el vídeo en marxa
+        btnPlay.addEventListener('click', function() {
+            video.play();
+        });
+
+        // Pause: pausa el vídeo
+        btnPause.addEventListener('click', function() {
+            video.pause();
+        });
+
+        // Volum: activa el so
+        btnVol.addEventListener('click', function() {
+            video.muted = false;
+        });
+
+        // Silenci: silencia el vídeo
+        btnMute.addEventListener('click', function() {
+            video.muted = true;
+        });
+
+        /* =====================================================
+           EX5: Menú que s'encollit en fer scroll (navbar shrink)
+           Referència: w3schools.com/howto/howto_js_navbar_shrink_scroll.asp
+           ===================================================== */
+        window.addEventListener('scroll', function() {
+            var navbar = document.getElementById('navbar');
+            if (window.scrollY > 80) {
+                navbar.classList.add('navbar-shrink');
+            } else {
+                navbar.classList.remove('navbar-shrink');
+            }
+        });
+
+        /* =====================================================
+           EX5: Autoplay del vídeo quan l'usuari arriba a la secció
+           ===================================================== */
+        window.addEventListener('scroll', function() {
+            var videoSection = document.getElementById('videos');
+            var rect = videoSection.getBoundingClientRect();
+            // Quan la part superior de la secció entra dins la finestra visible
+            if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+                if (video.paused) {
+                    video.play();
+                }
+            }
+        });
+    </script>
  
 </body>
 </html>

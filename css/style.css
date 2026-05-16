@@ -37,6 +37,8 @@ body {
     gap: 2.5rem;
     padding-right: 3rem;
     z-index: 9999;
+    /* EX5: Transició suau per al canvi de mida i padding en fer scroll */
+    transition: height 0.3s ease, padding 0.3s ease;
 }
 
 .menu a {
@@ -48,6 +50,13 @@ body {
 
 .menu a:hover {
     border-bottom: 2px solid var(--blanc);
+}
+
+/* EX5: Estat encollit del menú en fer scroll (afegit per JS) */
+.navbar-shrink {
+    height: 2.5rem;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
 }
 
 /* ===========================
@@ -86,6 +95,38 @@ body {
     transform: translateY(-50%);
     color: var(--blanc);
     line-height: normal;
+    /* EX2: Aplica l'animació d'entrada al text de capçalera */
+    animation: entrada-text 2.5s ease forwards;
+}
+
+/* =====================================================
+   EX2.1: Keyframes per a l'animació d'entrada del text
+   - 0%:   invisible, desplaçat cap avall, color taronja
+   - 50%:  parcialment visible, puja cap amunt, color taronja
+   - 75%:  quasi visible, continua pujant, color taronjo-viu
+   - 100%: totalment visible, posició final, color blanc
+   ===================================================== */
+@keyframes entrada-text {
+    0% {
+        opacity: 0;
+        transform: translateY(30%);
+        color: orange;
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(10%);
+        color: orange;
+    }
+    75% {
+        opacity: 0.8;
+        transform: translateY(-45%);
+        color: darkorange;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(-50%);
+        color: var(--blanc);
+    }
 }
 
 .text-bold {
@@ -119,11 +160,21 @@ body {
     flex-direction: row-reverse;
 }
 
+/* EX1.2: Transició pròpia al criteri: la imatge canvia border-radius, box-shadow i opacity en hover
+   (Utilitza 3 propietats CSS: border-radius, box-shadow, opacity) */
 .img-restaurant {
     width: 18rem;
     height: 18rem;
     object-fit: cover;
     border-radius: 1.5rem; /* Contorns arrodonits */
+    /* Transició de border-radius, box-shadow i opacity */
+    transition: border-radius 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+}
+
+.img-restaurant:hover {
+    border-radius: 0.3rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    opacity: 0.85;
 }
 
 /* ===========================
@@ -186,17 +237,26 @@ body {
     margin-top: 1rem;
 }
 
-/* Overlay (efecte hover amb opacitat) */
+/* EX1.1: overflow:hidden al container per evitar que la imatge en hover surti de l'àrea pare */
 .container {
     position: relative;
     width: 100%;
     max-width: 300px;
+    overflow: hidden;
 }
 
 .image {
     display: block;
     width: 100%;
     height: auto;
+    /* EX1.1: Transició de scale, rotate i grayscale en fer hover sobre la imatge */
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* EX1.1: Hover sobre la imatge: escala, rotació i escala de grisos */
+.container:hover .image {
+    transform: scale(1.1) rotate(2deg);
+    filter: grayscale(80%);
 }
 
 .overlay {
@@ -226,15 +286,26 @@ body {
     padding-bottom: 4rem;
 }
 
+/* EX1.1: overflow:hidden per evitar que la imatge sortir fora del marc en hover */
 .galeria-item {
     width: 16rem;
     border: 0.25rem solid var(--gris-vores);
     transition: 0.3s;
+    overflow: hidden;
 }
 
+/* EX1.1: Transició scale + rotate + grayscale a les imatges de la galeria */
 .galeria-item img {
     width: 100%;
     display: block;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* EX1.1: Hover sobre les imatges de la galeria
+   FIX: scale(1.45) per cobrir els buits blancs de les cantonades en rotar -10deg */
+.galeria-item:hover img {
+    transform: scale(1.45) rotate(-10deg);
+    filter: grayscale(70%) brightness(30%);
 }
 
 /* Imatges 1, 4, 5 i 8 més fosques */
@@ -249,8 +320,68 @@ body {
     border-color: var(--negre);
 }
 
-.galeria-item:hover img {
-    filter: brightness(30%);
+/* =====================================================
+   EX2.2: Animació pròpia amb 4 keyframes i 3 propietats
+   S'aplica al botó de reserva flotant
+   Propietats: background-color, transform (escala), box-shadow
+   ===================================================== */
+@keyframes polsa-boto {
+    0%   { background-color: var(--negre); transform: scale(1);    box-shadow: none; }
+    33%  { background-color: #444444;      transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+    66%  { background-color: #222222;      transform: scale(1.1);  box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+    100% { background-color: var(--negre); transform: scale(1);    box-shadow: none; }
+}
+
+.boton-reserva {
+    /* Aplica l'animació en bucle al botó flotant */
+    animation: polsa-boto 2s ease-in-out infinite;
+}
+
+/* =====================================================
+   EX3 i EX4: Secció de vídeo
+   ===================================================== */
+#videos {
+    padding-bottom: 4rem;
+}
+
+/* Contenidor que centra el vídeo i limita la seva amplada */
+.video-wrapper {
+    position: relative;
+    width: 60%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* EX3: Vídeo responsive: max-width 100% per adaptar-se al contenidor */
+.video-wrapper video {
+    width: 100%;
+    display: block;
+}
+
+/* EX4: Capa de controls personalitzats sobre el vídeo, fons fosc i transparent */
+.video-controls {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    gap: 0.3rem;
+    background-color: rgba(0, 0, 0, 0.55);
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.3rem;
+}
+
+/* EX4: Icones dels controls del vídeo */
+.video-btn {
+    color: var(--blanc);
+    cursor: pointer;
+    font-size: 1.8rem;
+    /* EX4: Transició de box-shadow en hover sobre cada icona */
+    transition: text-shadow 0.2s ease;
+}
+
+/* EX4: Efecte shadow en fer hover sobre les icones de control */
+.video-btn:hover {
+    text-shadow: 0 0 10px var(--blanc), 0 0 20px rgba(255,255,255,0.7);
 }
 
 /* ===========================
@@ -416,6 +547,11 @@ body {
     .contacte-item {
         justify-content: center;
     }
+
+    /* Vídeo ocupa més amplada en tauleta */
+    .video-wrapper {
+        width: 85%;
+    }
 }
 
 /* =====================================================
@@ -491,5 +627,10 @@ body {
     .footer-pagina {
         flex-direction: column;
         gap: 1.5rem;
+    }
+
+    /* Vídeo a amplada completa en mòbil */
+    .video-wrapper {
+        width: 95%;
     }
 }
